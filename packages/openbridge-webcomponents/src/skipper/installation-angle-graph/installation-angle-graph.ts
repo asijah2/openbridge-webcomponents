@@ -1,11 +1,12 @@
-import {customElement} from '../../decorator.js';
-import {property} from 'lit/decorators.js';
+import { customElement } from '../../decorator.js';
+import { property } from 'lit/decorators.js';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 // import { svg } from 'lit-element'
-import {svg} from 'lit';
-import {ObElement} from '../obElement.js';
+import { svg } from 'lit';
+import { ObElement } from '../obElement.js';
 
-import VerticalLine from './svgFiles/verticalLine.svg';
-import HorizontalLine from './svgFiles/horizontalLine.svg';
+import VerticalLine from './svgFiles/verticalLine.svg?raw';
+import HorizontalLine from './svgFiles/horizontalLine.svg?raw';
 import GpsLine from './svgFiles/gpsLine.svg';
 
 /**
@@ -42,6 +43,7 @@ export class InstallationAngleGraph extends ObElement {
   showGps = false;
 
   protected override render(): unknown {
+    
     if (isNaN(this.maxSpeed)) {
       this.maxSpeed = 25;
     }
@@ -156,39 +158,26 @@ export class InstallationAngleGraph extends ObElement {
       this.zoneFive = Math.round((this.zoneFour + this.maxSpeed / 5) * 10) / 10;
     }
 
-    // return html`<div>HEEEEELLLOOOOOO</div>`
-
     return svg`
       <svg viewBox="-256 -156 496 316" class="ob-element-active-color-fill" style="width: 100%">
           <g>
             <svg x="-36" y="-128" width="1" height="255">
-              ${VerticalLine}
+              ${unsafeSVG(VerticalLine)}
             </svg>
           </g>
 
           <text class="ob-font-ui-label" x="-39" y="140">${0}°</text>
 
-          <g>
-          <line
-  x1="-236"
-  y1="-128"
-  x2="164"
-  y2="-128"
-  stroke="red"
-  stroke-width="1"
-/>
-          // 
-            // <svg x="-236" y="-128" width="400" height="1">
-              // ${HorizontalLine}
-            // </svg>
-          </g>
+          <svg x="-236" y="-128" width="400" height="20" viewBox="0 0 400 20" fill="red">
+              ${unsafeSVG(HorizontalLine)}
+          </svg>
 
           <text class="ob-font-ui-label" x="176" y="-125">${this.zoneFive}kn</text>
           <text class="ob-font-ui-label" x="172" y="-100">${'Zone 5'}</text>
 
           <g>
             <svg x="-236" y="-77" width="400" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -197,7 +186,7 @@ export class InstallationAngleGraph extends ObElement {
 
           <g>
             <svg x="-236" y="-26" width="400" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -206,7 +195,7 @@ export class InstallationAngleGraph extends ObElement {
 
           <g>
             <svg x="-236" y="25" width="400" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -215,7 +204,7 @@ export class InstallationAngleGraph extends ObElement {
 
           <g>
             <svg x="-236" y="76" width="400" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -224,7 +213,7 @@ export class InstallationAngleGraph extends ObElement {
 
           <g>
             <svg x="-236" y="127" width="400" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -294,3 +283,4 @@ function createLine(x: number, y: number, stroke: string, strokeWidth: number) {
 
   return line;
 }
+

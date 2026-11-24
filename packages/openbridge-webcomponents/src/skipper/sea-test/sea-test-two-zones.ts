@@ -1,27 +1,27 @@
 import {svg} from 'lit-element';
 import {ObElement} from '../obElement';
-
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import {property} from 'lit/decorators.js';
 import {customElement} from '../../decorator.js';
 
 /////////////////////////////////////////////////////////////////////
-import Orbit from './svgFiles/twoZones/orbit.svg';
-import Frame from './svgFiles/twoZones/frame.svg';
+import Orbit from './svgFiles/twoZones/orbit.svg?raw';
+import Frame from './svgFiles/twoZones/frame.svg?raw';
 
 //import BoatRight from './svgFiles/twoZones/boatRight.svg';
 //import BoatLeft from './svgFiles/twoZones/boatLeft.svg';
 
-import Cruise from './svgFiles/Cruise.svg';
-import Tanker from './svgFiles/Tanker.svg';
-import Offshore from './svgFiles/Offshore.svg';
-import Military from './svgFiles/Military.svg';
+import Cruise from './svgFiles/Cruise.svg?raw';
+import Tanker from './svgFiles/Tanker.svg?raw';
+import Offshore from './svgFiles/Offshore.svg?raw';
+import Military from './svgFiles/Military.svg?raw';
 
-import BeforeLeg from './svgFiles/twoZones/beforeLeg.svg';
-import Leg from './svgFiles/twoZones/leg.svg';
-import AfterLeg from './svgFiles/twoZones/afterLeg.svg';
-import CurrentBeforeLeg from './svgFiles/twoZones/currentBeforeLeg.svg';
-import CurrentLeg from './svgFiles/twoZones/currentLeg.svg';
-import CurrentAfterLeg from './svgFiles/twoZones/currentAfterLeg.svg';
+import BeforeLeg from './svgFiles/twoZones/beforeLeg.svg?raw';
+import Leg from './svgFiles/twoZones/leg.svg?raw';
+import AfterLeg from './svgFiles/twoZones/afterLeg.svg?raw';
+import CurrentBeforeLeg from './svgFiles/twoZones/currentBeforeLeg.svg?raw';
+import CurrentLeg from './svgFiles/twoZones/currentLeg.svg?raw';
+import CurrentAfterLeg from './svgFiles/twoZones/currentAfterLeg.svg?raw';
 /////////////////////////////////////////////////////////////////////
 
 /**
@@ -231,62 +231,62 @@ export class SeaTestTwoZones extends ObElement {
                     <text class="ob-font-ui-label" x="-56.5" y="15">${this.speedZone1} ${this.speedUnit}</text>
                     <g style="visibility:${!this.showBeforeLeg1Zone1}">
                         <svg x="-182" y="-66" width="50" height="121">
-                            ${BeforeLeg}
+                            ${unsafeSVG(BeforeLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg1Zone1}">
                         <svg x="-182" y="-66" width="50" height="121">
-                            ${CurrentBeforeLeg}
+                            ${unsafeSVG(CurrentBeforeLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showLeg1Zone1}">
                         <svg x="-133" y="-66" width="183" height="121">
-                            ${Leg}
+                            ${unsafeSVG(Leg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg1Zone1}">
                         <svg x="-133" y="-66" width="183" height="121">
-                            ${CurrentLeg}
+                            ${unsafeSVG(CurrentLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showAfterLeg1Zone1}">
                         <svg x="50" y="-66" width="51" height="121">
-                            ${AfterLeg}
+                            ${unsafeSVG(AfterLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showAfterLeg1Zone1}">
                         <svg x="50" y="-66" width="51" height="121">
-                            ${CurrentAfterLeg}
+                            ${unsafeSVG(CurrentAfterLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showBeforeLeg2Zone1}">
                         <svg x="50" y="43" width="50" height="121">
-                            ${BeforeLeg}
+                            ${unsafeSVG(BeforeLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg2Zone1}">
                         <svg x="50" y="43" width="50" height="121">
-                            ${CurrentBeforeLeg}
+                            ${unsafeSVG(CurrentBeforeLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showLeg2Zone1}">
                         <svg x="-133" y="43" width="183" height="121">
-                            ${Leg}
+                            ${unsafeSVG(Leg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg2Zone1}">
                         <svg x="-133" y="43" width="183" height="121">
-                            ${CurrentLeg}
+                            ${unsafeSVG(CurrentLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showAfterLeg2Zone1}">
                         <svg x="-182" y="43" width="50" height="121">
-                            ${AfterLeg}
+                            ${unsafeSVG(AfterLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showAfterLeg2Zone1}">
                         <svg x="-182" y="43" width="50" height="121">
-                            ${CurrentAfterLeg}
+                            ${unsafeSVG(CurrentAfterLeg)}
                         </svg>
                     </g>
                     <g>
@@ -331,42 +331,42 @@ export class SeaTestTwoZones extends ObElement {
                     <text class="ob-font-ui-label" x="176.5" y="15">${this.speedZone2} ${this.speedUnit}</text>
                     <g style="visibility:${!this.showLeg1Zone2}">
                         <svg x="99" y="-66" width="183" height="92">
-                            ${Leg}
+                            ${unsafeSVG(Leg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg1Zone2}">
                         <svg x="99" y="-66" width="183" height="121">
-                            ${CurrentLeg}
+                            ${unsafeSVG(CurrentLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showAfterLeg1Zone2}">
                         <svg x="281" y="-66" width="50" height="121">
-                            ${AfterLeg}
+                            ${unsafeSVG(AfterLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showAfterLeg1Zone2}">
                         <svg x="281" y="-66" width="50" height="121">
-                            ${CurrentAfterLeg}
+                            ${unsafeSVG(CurrentAfterLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showBeforeLeg2Zone2}">
                         <svg x="281" y="43" width="50" height="121">
-                            ${BeforeLeg}
+                            ${unsafeSVG(BeforeLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg2Zone2}">
                         <svg x="281" y="43" width="50" height="121">
-                            ${CurrentBeforeLeg}
+                            ${unsafeSVG(CurrentBeforeLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showLeg2Zone2}">
                         <svg x="99" y="43" width="183" height="121">
-                            ${Leg}
+                            ${unsafeSVG(Leg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg2Zone2}">
                         <svg x="99" y="43" width="183" height="121">
-                            ${CurrentLeg}
+                            ${unsafeSVG(CurrentLeg)}
                         </svg>
                     </g>
 
@@ -411,13 +411,13 @@ export class SeaTestTwoZones extends ObElement {
 
                 <g>
                     <svg x="-182" y="-21.5" width="512" height="261">
-                        ${Orbit}
+                        ${unsafeSVG(Orbit)}
                     </svg>
                 </g>
 
                 <g>
                     <svg x="-182" y="-67" width="513" height="261">
-                        ${Frame}
+                        ${unsafeSVG(Frame)}
                     </svg>
                 </g>
 
@@ -425,14 +425,14 @@ export class SeaTestTwoZones extends ObElement {
                     <svg x="${-this.distance * 0.73 + this.leg1Ship}" y="-24" width="48" height="48">
                         ${
                           this.vesselType === 0
-                            ? Cruise // Cruise
+                            ? unsafeSVG(Cruise) // Cruise
                             : this.vesselType === 1
-                              ? Tanker
+                              ? unsafeSVG(Tanker)
                               : this.vesselType === 2
-                                ? Offshore
+                                ? unsafeSVG(Offshore)
                                 : this.vesselType === 3
-                                  ? Military
-                                  : Cruise
+                                  ? unsafeSVG(Military)
+                                  : unsafeSVG(Cruise)
                         } // Cruise}
                     </svg>
                 </g>
@@ -441,14 +441,14 @@ export class SeaTestTwoZones extends ObElement {
                     <svg x="${this.completedCalibration ? this.acceptCalibration : -this.distance * 0.73 + this.leg2Ship}" y="28" width="48" height="48">
                         ${
                           this.vesselType === 0
-                            ? Cruise // Cruise
+                            ? unsafeSVG(Cruise) // Cruise
                             : this.vesselType === 1
-                              ? Tanker
+                              ? unsafeSVG(Tanker)
                               : this.vesselType === 2
-                                ? Offshore
+                                ? unsafeSVG(Offshore)
                                 : this.vesselType === 3
-                                  ? Military
-                                  : Cruise
+                                  ? unsafeSVG(Military)
+                                  : unsafeSVG(Cruise)
                         } // Cruise}
                     </svg>
                 </g>

@@ -1,4 +1,5 @@
 import {svg} from 'lit-element';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import {ObElement} from '../obElement';
 import {property} from 'lit/decorators.js';
 import {customElement} from '../../decorator.js';
@@ -7,21 +8,21 @@ import {customElement} from '../../decorator.js';
 //import BoatRight from './svgFiles/oneZone/boatRight.svg';
 //import BoatLeft from './svgFiles/oneZone/boatLeft.svg';
 
-import Cruise from './svgFiles/Cruise.svg';
-import Tanker from './svgFiles/Tanker.svg';
-import Offshore from './svgFiles/Offshore.svg';
-import Military from './svgFiles/Military.svg';
+import Cruise from './svgFiles/Cruise.svg?raw';
+import Tanker from './svgFiles/Tanker.svg?raw';
+import Offshore from './svgFiles/Offshore.svg?raw';
+import Military from './svgFiles/Military.svg?raw';
 
 /////////////////////////////////////////////////////////////////////
-import Orbit from './svgFiles/oneZone/orbit.svg';
-import Frame from './svgFiles/oneZone/frame.svg';
+import Orbit from './svgFiles/oneZone/orbit.svg?raw';
+import Frame from './svgFiles/oneZone/frame.svg?raw';
 
-import BeforeLeg from './svgFiles/oneZone/beforeLeg.svg';
-import Leg from './svgFiles/oneZone/leg.svg';
-import AfterLeg from './svgFiles/oneZone/afterLeg.svg';
-import CurrentBeforeLeg from './svgFiles/oneZone/currentBeforeLeg.svg';
-import CurrentLeg from './svgFiles/oneZone/currentLeg.svg';
-import CurrentAfterLeg from './svgFiles/oneZone/currentAfterLeg.svg';
+import BeforeLeg from './svgFiles/oneZone/beforeLeg.svg?raw';
+import Leg from './svgFiles/oneZone/leg.svg?raw';
+import AfterLeg from './svgFiles/oneZone/afterLeg.svg?raw';
+import CurrentBeforeLeg from './svgFiles/oneZone/currentBeforeLeg.svg?raw';
+import CurrentLeg from './svgFiles/oneZone/currentLeg.svg?raw';
+import CurrentAfterLeg from './svgFiles/oneZone/currentAfterLeg.svg?raw';
 /////////////////////////////////////////////////////////////////////
 
 /**
@@ -128,17 +129,17 @@ export class SeaTestOneZone extends ObElement {
                     <text class="ob-font-ui-label" y="15">${this.speed} ${this.speedUnit}</text>
                     <g style="visibility:${!this.showBeforeLeg1}" transform="scale(-1, 1)">
                         <svg x="237" y="-67" width="55" height="92">
-                            ${BeforeLeg}
+                            ${unsafeSVG(BeforeLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg1}" transform="scale(-1, 1)">
                         <svg x="127" y="-67" width="55" height="92">
-                            ${CurrentBeforeLeg}
+                            ${unsafeSVG(CurrentBeforeLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showLeg1}">
                         <svg x="-128" y="-67" width="319" height="92">
-                            ${Leg}
+                            ${unsafeSVG(Leg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg1}">
@@ -149,33 +150,33 @@ export class SeaTestOneZone extends ObElement {
                     
                     <g style="visibility:${this.showAfterLeg1}" transform="scale(-1, 1)">
                         <svg x="-245" y="-67" width="55" height="92">
-                            ${CurrentAfterLeg}
+                            ${unsafeSVG(CurrentAfterLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showBeforeLeg2}">
                         <svg x="190" y="24" width="55" height="92">
-                            ${BeforeLeg}
+                            ${unsafeSVG(BeforeLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg2}">
                         <svg x="190" y="24" width="55" height="92">
-                            ${CurrentBeforeLeg}
+                            ${unsafeSVG(CurrentBeforeLeg)}
                         </svg>
                     </g>
                     
                     <g style="visibility:${this.showLeg2}" transform="scale(-1, 1)">
                         <svg x="-191" y="24" width="319" height="92">
-                            ${CurrentLeg}
+                            ${unsafeSVG(CurrentLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showAfterLeg2}">
                         <svg x="-182" y="24" width="55" height="92">
-                            ${AfterLeg}
+                            ${unsafeSVG(AfterLeg)}
                         </svg>
                     </g>
                     <g style="visibility:${this.showAfterLeg2}">
                         <svg x="-182" y="24" width="55" height="92">
-                            ${CurrentAfterLeg}
+                            ${unsafeSVG(CurrentAfterLeg)}
                         </svg>
                     </g>
                     <g>
@@ -218,7 +219,7 @@ export class SeaTestOneZone extends ObElement {
 
                 <g>
                     <svg x="-182" y="-21.5" width="427" height="261">
-                        ${Orbit}
+                        ${unsafeSVG(Orbit)}
                     </svg>
                 </g>
 
@@ -226,14 +227,14 @@ export class SeaTestOneZone extends ObElement {
                     <svg x="${-this.distance * 1.133 + 43.5}" y="-24" width="48" height="48">
                         ${
                           this.vesselType === 0
-                            ? Cruise // Cruise
+                            ? unsafeSVG(Cruise) // Cruise
                             : this.vesselType === 1
-                              ? Tanker
+                              ? unsafeSVG(Tanker)
                               : this.vesselType === 2
-                                ? Offshore
+                                ? unsafeSVG(Offshore)
                                 : this.vesselType === 3
-                                  ? Military
-                                  : Cruise
+                                  ? unsafeSVG(Military)
+                                  : unsafeSVG(Cruise)
                         } // Cruise}
                     </svg>
                 </g>
@@ -242,21 +243,21 @@ export class SeaTestOneZone extends ObElement {
                     <svg x="${this.completedCalibration ? this.acceptCalibration : -this.distance * 1.133 + 66}" y="11.5" width="48" height="48">
                         ${
                           this.vesselType === 0
-                            ? Cruise // Cruise
+                            ? unsafeSVG(Cruise) // Cruise
                             : this.vesselType === 1
-                              ? Tanker
+                              ? unsafeSVG(Tanker)
                               : this.vesselType === 2
-                                ? Offshore
+                                ? unsafeSVG(Offshore)
                                 : this.vesselType === 3
-                                  ? Military
-                                  : Cruise
+                                  ? unsafeSVG(Military)
+                                  : unsafeSVG(Cruise)
                         } // Cruise}
                     </svg>
                 </g>
 
                 <g>
                     <svg x="-182" y="-67" width="427" height="261">
-                        ${Frame}
+                        ${unsafeSVG(Frame)}
                     </svg>
                 </g>
 

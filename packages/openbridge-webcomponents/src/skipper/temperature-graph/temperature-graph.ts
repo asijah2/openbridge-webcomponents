@@ -2,9 +2,9 @@ import {svg} from 'lit-element';
 import {ObElement} from '../obElement';
 import {property} from 'lit/decorators.js';
 import {customElement} from '../../decorator.js';
-
-import VerticalLine from './svgFiles/verticalLine.svg';
-import HorizontalLine from './svgFiles/horizontalLine.svg';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+import VerticalLine from './svgFiles/verticalLine.svg?raw';
+import HorizontalLine from './svgFiles/horizontalLine.svg?raw';
 
 /**
  * Temperature Graph component.
@@ -174,13 +174,13 @@ export class TemperatureGraph extends ObElement {
       <svg viewBox="-260 -236 ${this.width} 500" class="ob-element-active-color-fill" style="width: 100%">
           <g>
             <svg x="-226" y="-206" width="1" height="425">
-              ${VerticalLine}
+              ${unsafeSVG(VerticalLine)}
             </svg>
           </g>
           
           <g>
             <svg x="578.5" y="210" width="1" height="10">
-              ${VerticalLine}
+              ${unsafeSVG(VerticalLine)}
             </svg>
           </g>
 
@@ -189,7 +189,7 @@ export class TemperatureGraph extends ObElement {
           <!--TODO-->
           <g>
             <svg x="-226" y="219" width="${this.width - 49.5}" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -198,7 +198,7 @@ export class TemperatureGraph extends ObElement {
 
           <g>
             <svg x="-226" y="-206" width="${this.width - 49.5}" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 

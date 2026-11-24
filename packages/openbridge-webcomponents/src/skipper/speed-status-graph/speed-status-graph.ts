@@ -1,14 +1,14 @@
 import {svg} from 'lit-element';
 import {ObElement} from '../obElement';
-
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import {property} from 'lit/decorators.js';
 import {customElement} from '../../decorator.js';
 
-import VerticalLine from './svgFiles/verticalLine.svg';
-import HorizontalLine from './svgFiles/horizontalLine.svg';
-import GpsLine from './svgFiles/gpsLine.svg';
-import MeasuredLine from './svgFiles/measuredLine.svg';
-import CalibratedLine from './svgFiles/calibratedLine.svg';
+import VerticalLine from './svgFiles/verticalLine.svg?raw';
+import HorizontalLine from './svgFiles/horizontalLine.svg?raw';
+import GpsLine from './svgFiles/gpsLine.svg?raw';
+import MeasuredLine from './svgFiles/measuredLine.svg?raw';
+import CalibratedLine from './svgFiles/calibratedLine.svg?raw';
 
 /**
  * Temperature Graph component.
@@ -53,14 +53,14 @@ export class SpeedStatusGraph extends ObElement {
       <svg viewBox="-256 -236 534 490" class="ob-element-active-color-fill" style="width: 100%">
           <g>
             <svg x="-226" y="-206" width="1" height="425">
-              ${VerticalLine}
+              ${unsafeSVG(VerticalLine)}
             </svg>
           </g>
 
           <!--TODO-->
           <g>
             <svg x="-226" y="219" width="425" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -70,7 +70,7 @@ export class SpeedStatusGraph extends ObElement {
 
           <g>
             <svg x="-226" y="134" width="425" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -80,7 +80,7 @@ export class SpeedStatusGraph extends ObElement {
 
           <g>
             <svg x="-226" y="49" width="425" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -90,7 +90,7 @@ export class SpeedStatusGraph extends ObElement {
 
           <g>
             <svg x="-226" y="-36" width="425" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -100,7 +100,7 @@ export class SpeedStatusGraph extends ObElement {
 
           <g>
             <svg x="-226" y="-121" width="425" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -110,7 +110,7 @@ export class SpeedStatusGraph extends ObElement {
 
           <g>
             <svg x="-226" y="-206" width="425" height="1">
-              ${HorizontalLine}
+              ${unsafeSVG(HorizontalLine)}
             </svg>
           </g>
 
@@ -122,7 +122,7 @@ export class SpeedStatusGraph extends ObElement {
           <!--Line-->
           <g visibility="${this.gpsSpeed === -1 ? 'hidden' : ''}">
             <svg x="-226" y=${219 - (this.gpsSpeed * 425) / this.maxSpeed} width="425" height="1">
-              ${GpsLine}
+              ${unsafeSVG(GpsLine)}
             </svg>
           </g>
           <!--TODO maybe remove opacity-->
@@ -132,13 +132,13 @@ export class SpeedStatusGraph extends ObElement {
           <!--Measured and calibrated lines-->
           <g visibility="${this.measuredSpeed === -1 ? 'hidden' : ''}" transform="rotate(${180})">
             <svg x=${225 - (this.measuredSpeed * 425) / this.maxSpeed} y="-220" width="1" height=${((this.calibratedSpeed > 0 ? this.calibratedSpeed : -this.calibratedSpeed) * 425) / this.maxSpeed + 1}>
-              ${MeasuredLine}
+              ${unsafeSVG(MeasuredLine)}
             </svg>
           </g>
 
           <g visibility="${this.calibratedSpeed === -1 ? 'hidden' : ''}">
             <svg x="-226" y=${219 - (this.calibratedSpeed * 425) / this.maxSpeed} width=${((this.measuredSpeed > 0 ? this.measuredSpeed : -this.measuredSpeed) * 425) / this.maxSpeed} height="1">
-              ${CalibratedLine}
+              ${unsafeSVG(CalibratedLine)}
             </svg>
           </g>
 
