@@ -77,6 +77,7 @@ export enum Colors {
   baseBlue400 = 'var(--base-blue-400)',
   dataScalesMonochrome020 = 'var(--data-scales-monochrome-020)',
   dataScalesMonochrome060 = 'var(--data-scales-monochrome-060)',
+  colorCategoricalQualitative01 = 'var(--primitive-blue-300)',
 }
 
 export interface WatchBarArea {

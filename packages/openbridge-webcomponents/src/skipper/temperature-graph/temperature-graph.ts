@@ -1,10 +1,11 @@
-import {svg} from 'lit-element';
-import {ObElement} from '../obElement';
+import {svg, LitElement} from 'lit-element';
+//import {ObElement} from '../obElement';
 import {property} from 'lit/decorators.js';
 import {customElement} from '../../decorator.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import VerticalLine from './svgFiles/verticalLine.svg?raw';
 import HorizontalLine from './svgFiles/horizontalLine.svg?raw';
+import { Colors } from '../interfaces';
 
 /**
  * Temperature Graph component.
@@ -12,7 +13,7 @@ import HorizontalLine from './svgFiles/horizontalLine.svg?raw';
  * @beta
  */
 @customElement('ob-temperature-graph')
-export class TemperatureGraph extends ObElement {
+export class TemperatureGraph extends LitElement {
   @property({type: Number}) width = 634;
 
   @property({type: String}) xLabel = 'x';
@@ -103,6 +104,7 @@ export class TemperatureGraph extends ObElement {
     svgFunctionOne.setAttribute('height', '532');
     svgFunctionOne.setAttribute('class', 'ob-element-active-color-fill');
 
+
     // y labels and line
     let startZoneLabel = min;
     let zoneLabel = 0;
@@ -122,16 +124,21 @@ export class TemperatureGraph extends ObElement {
         this.width - 20,
         495.5 - globalPosition,
         495.5 - globalPosition,
-        'ob-border-outline-color-stroke'
+        ''
       );
+
+      line.setAttribute('stroke', Colors.instrumentFrameTertiary);
+      line.setAttribute('stroke-width', '1');
+
       svgFunctionOne.appendChild(line);
 
       const label = createLabel(
         0,
         499.5 - globalPosition,
         zoneLabel.toFixed(1) + '',
-        'ob-element-active-color ob-font-ui-body'
+        'ob-font-ui-body'
       );
+
       svgFunctionOne.appendChild(label);
     }
 
@@ -174,13 +181,13 @@ export class TemperatureGraph extends ObElement {
       <svg viewBox="-260 -236 ${this.width} 500" class="ob-element-active-color-fill" style="width: 100%">
           <g>
             <svg x="-226" y="-206" width="1" height="425">
-              ${unsafeSVG(VerticalLine)}
+              ${unsafeSVG(VerticalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
             </svg>
           </g>
           
           <g>
             <svg x="578.5" y="210" width="1" height="10">
-              ${unsafeSVG(VerticalLine)}
+              ${unsafeSVG(VerticalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
             </svg>
           </g>
 
@@ -189,33 +196,33 @@ export class TemperatureGraph extends ObElement {
           <!--TODO-->
           <g>
             <svg x="-226" y="219" width="${this.width - 49.5}" height="1">
-              ${unsafeSVG(HorizontalLine)}
+              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
             </svg>
           </g>
 
-          <text x="-260" y="-202" class="ob-font-ui-body">${this.lastZone.toFixed(1)}</text>
-          <text x="${this.width - 279}" y="244" class="ob-font-ui-body">${this.maxTimeLabel}</text>
+          <text x="-260" y="-202" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.lastZone.toFixed(1)}</text>
+          <text x="${this.width - 279}" fill="${Colors.instrumentTickMarkLabelSecondary}" y="244" class="ob-font-ui-body">${this.maxTimeLabel}</text>
 
           <g>
             <svg x="-226" y="-206" width="${this.width - 49.5}" height="1">
-              ${unsafeSVG(HorizontalLine)}
+              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
             </svg>
           </g>
 
-          <text x="-260" y="225" class="ob-font-ui-body">${this.zoneZero.toFixed(1)}</text>
-          <text x="-228" y="244.5" class="ob-font-ui-body">${0}</text>
+          <text x="-260" y="225" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneZero.toFixed(1)}</text>
+          <text x="-228" y="244.5" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${0}</text>
           
           <g>
             <svg x="-256" y="-276" width="${this.width - 20}" height="512">
               <polyline 
-                fill="none" stroke="var(--instrument-enhanced-primary-color)" stroke-width="1"
+                fill="none" stroke=${Colors.colorCategoricalQualitative01} stroke-width="1"
                 points="${polyline}">
               </polyline>
             </svg>
           </g>
 
-          <text x="${this.width - 320}" y="260" class="ob-font-ui-body">${this.xLabel}</text>
-          <text x="-226" y="-216" class="ob-font-ui-body">${this.yLabel}</text>
+          <text x="${this.width - 320}" y="260" fill=${Colors.instrumentTickMarkLabelSecondary} class="ob-font-ui-body">${this.xLabel}</text>
+          <text x="-226" y="-216" fill=${Colors.instrumentTickMarkLabelSecondary} class="ob-font-ui-body">${this.yLabel}</text>
       </svg>`;
   }
 }
@@ -249,6 +256,7 @@ function createLabel(
   label.setAttribute('y', y + '');
   label.setAttribute('class', className);
   label.innerHTML = innerHtml;
+  label.setAttribute('fill', Colors.instrumentTickMarkLabelSecondary)
 
   return label;
 }
