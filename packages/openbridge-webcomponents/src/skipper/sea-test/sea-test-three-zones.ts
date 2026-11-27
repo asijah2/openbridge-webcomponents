@@ -1,9 +1,9 @@
-import {svg} from 'lit-element';
-import {ObElement} from '../obElement';
+import {svg, LitElement} from 'lit-element';
+//import {ObElement} from '../obElement';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import {property} from 'lit/decorators.js';
 import {customElement} from '../../decorator.js';
-
+import { Colors } from '../interfaces.js';
 //import BoatRight from './svgFiles/threeZones/boatRight.svg';
 //import BoatLeft from './svgFiles/threeZones/boatLeft.svg';
 
@@ -30,7 +30,7 @@ import CurrentAfterLeg from './svgFiles/threeZones/currentAfterLeg.svg?raw';
  * @beta
  */
 @customElement('ob-sea-test-three-zones')
-export class SeaTestThreeZones extends ObElement {
+export class SeaTestThreeZones extends LitElement {
   @property({type: Number}) zoneActive = 0;
   @property({type: Number}) legActive = 0;
   @property({type: Number}) distance = 0;
@@ -288,82 +288,94 @@ export class SeaTestThreeZones extends ObElement {
     return svg`
             <svg viewBox="-206 -84 632 296" class="ob-element-active-color-fill" transform="scale(1, 0.8)">
                 <g>
-                    <text class="ob-font-ui-label" x="-86.5" y="0">${this.distanceForZoneOne} ${this.distanceUnit}</text>
-                    <text class="ob-font-ui-label" x="-86.5" y="15">${this.speedZone1} ${this.speedUnit}</text>
+                    <text class="ob-font-ui-label" x="-86.5" y="0">
+                      <tspan fill="${Colors.instrumentRegularSecondary}">${this.distanceForZoneOne}</tspan>
+                      <tspan fill="${Colors.instrumentTickMarkLabelSecondary}">${this.distanceUnit}</tspan>
+                    </text>
+                    <text class="ob-font-ui-label" x="-86.5" y="15">
+                      <tspan fill="${Colors.instrumentRegularSecondary}">${this.speedZone1}</tspan>
+                      <tspan fill="${Colors.instrumentTickMarkLabelSecondary}">${this.speedUnit}</tspan>
+                    </text>
                     <g style="visibility:${!this.showBeforeLeg1Zone1}">
                         <svg x="-182" y="-67" width="38" height="125">
-                            ${unsafeSVG(BeforeLeg)}
+                            ${unsafeSVG(BeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg1Zone1}">
                         <svg x="-182" y="-67" width="38" height="125">
-                            ${unsafeSVG(CurrentBeforeLeg)}
+                            ${unsafeSVG(CurrentBeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                        .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showLeg1Zone1}">
                         <svg x="-145" y="-67" width="144" height="125">
-                            ${unsafeSVG(Leg)}
+                            ${unsafeSVG(Leg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg1Zone1}">
                         <svg x="-145" y="-67" width="144" height="125">
-                            ${unsafeSVG(CurrentLeg)}
+                            ${unsafeSVG(CurrentLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                  .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showAfterLeg1Zone1}">
                         <svg x="-2" y="-67" width="51" height="125">
-                            ${unsafeSVG(AfterLeg)}
+                            ${unsafeSVG(AfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showAfterLeg1Zone1}">
                         <svg x="-2" y="-67" width="51" height="125">
-                            ${unsafeSVG(CurrentAfterLeg)}
+                            ${unsafeSVG(CurrentAfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                       .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showBeforeLeg2Zone1}">
                         <svg x="-2" y="57" width="38" height="125">
-                            ${unsafeSVG(BeforeLeg)}
+                            ${unsafeSVG(BeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg2Zone1}">
                         <svg x="-2" y="57" width="38" height="125">
-                            ${unsafeSVG(CurrentBeforeLeg)}
+                            ${unsafeSVG(CurrentBeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                        .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showLeg2Zone1}">
                         <svg x="-145" y="57" width="144" height="125">
-                            ${unsafeSVG(Leg)}
+                            ${unsafeSVG(Leg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg2Zone1}">
                         <svg x="-145" y="57" width="144" height="125">
-                            ${unsafeSVG(CurrentLeg)}
+                            ${unsafeSVG(CurrentLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                  .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showAfterLeg2Zone1}">
                         <svg x="-182" y="57" width="38" height="125">
-                            ${unsafeSVG(AfterLeg)}
+                            ${unsafeSVG(AfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showAfterLeg2Zone1}">
                         <svg x="-182" y="57" width="38" height="125">
-                            ${unsafeSVG(CurrentAfterLeg)}
+                            ${unsafeSVG(CurrentAfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                       .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g>
                         <svg x="-20" y="38" width="20" height="20">
                             <circle cx="4" cy="4" r="4" fill="${
                               this.tickOneZone1 === 0
-                                ? 'var(--instrument-tick-mark-tertiary-color)'
+                                ? Colors.instrumentTickmarkTertiary
                                 : this.tickOneZone1 === 1
-                                  ? 'var(--alert-running-color)'
+                                  ? Colors.alertRunningColor
                                   : this.tickOneZone1 === 2
-                                    ? 'var(--alert-warning-color)'
+                                    ? Colors.alertWarningColor
                                     : this.tickOneZone1 === 3
-                                      ? 'var(--alert-alarm-color)'
+                                      ? Colors.alertAlarmColor
                                       : this.tickOneZone1 === 4
-                                        ? 'var(--instrument-enhanced-primary-color)'
-                                        : '--instrument-enhanced-primary-color'
+                                        ? Colors.instrumentEnhancedPrimary
+                                        : Colors.instrumentEnhancedPrimary
                             }"
                             />
                         </svg>
@@ -372,62 +384,72 @@ export class SeaTestThreeZones extends ObElement {
                         <svg x="-20" y="165" width="20" height="20">
                             <circle cx="4" cy="4" r="4" fill="${
                               this.tickTwoZone1 === 0
-                                ? 'var(--instrument-tick-mark-tertiary-color)'
+                                ? Colors.instrumentTickmarkTertiary
                                 : this.tickTwoZone1 === 1
-                                  ? 'var(--alert-running-color)'
+                                  ? Colors.alertRunningColor
                                   : this.tickTwoZone1 === 2
-                                    ? 'var(--alert-warning-color)'
+                                    ? Colors.alertWarningColor
                                     : this.tickTwoZone1 === 3
-                                      ? 'var(--alert-alarm-color)'
+                                      ? Colors.alertAlarmColor
                                       : this.tickTwoZone1 === 4
-                                        ? 'var(--instrument-enhanced-primary-color)'
-                                        : '--instrument-enhanced-primary-color'
+                                        ? Colors.instrumentEnhancedPrimary
+                                        : Colors.instrumentEnhancedPrimary
                             }"
                             />
                         </svg>
                     </g>
 
                     <!--Zone2/////////////////////////////////////////////////////////////////////////////////////////-->
-                    <text class="ob-font-ui-label" x="100" y="0">${this.distanceForZoneTwo}  ${this.distanceUnit}</text>
-                    <text class="ob-font-ui-label" x="100" y="15">${this.speedZone2}  ${this.speedUnit}</text>
+                    <text class="ob-font-ui-label" x="100" y="0">
+                      <tspan fill="${Colors.instrumentRegularSecondary}">${this.distanceForZoneTwo}</tspan>
+                      <tspan fill="${Colors.instrumentTickMarkLabelSecondary}">${this.distanceUnit}</tspan>
+                    </text>
+                    <text class="ob-font-ui-label" x="100" y="15">
+                      <tspan fill="${Colors.instrumentRegularSecondary}">${this.speedZone2}</tspan>
+                      <tspan fill="${Colors.instrumentTickMarkLabelSecondary}">${this.speedUnit}</tspan>
+                    </text>
                     <g style="visibility:${!this.showLeg1Zone2}">
                         <svg x="35" y="-67" width="144" height="125">
-                            ${unsafeSVG(Leg)}
+                            ${unsafeSVG(Leg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg1Zone2}">
                         <svg x="35" y="-67" width="144" height="125">
-                            ${unsafeSVG(CurrentLeg)}
+                            ${unsafeSVG(CurrentLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                  .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showAfterLeg1Zone2}">
                         <svg x="178" y="-67" width="38" height="125">
-                            ${unsafeSVG(AfterLeg)}
+                            ${unsafeSVG(AfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showAfterLeg1Zone2}">
                         <svg x="178" y="-67" width="38" height="125">
-                            ${unsafeSVG(CurrentAfterLeg)}
+                            ${unsafeSVG(CurrentAfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                       .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showBeforeLeg2Zone2}">
                         <svg x="178" y="57" width="38" height="125">
-                            ${unsafeSVG(BeforeLeg)}
+                            ${unsafeSVG(BeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg2Zone2}">
                         <svg x="178" y="57" width="38" height="125">
-                            ${unsafeSVG(CurrentBeforeLeg)}
+                            ${unsafeSVG(CurrentBeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                        .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showLeg2Zone2}">
                         <svg x="35" y="57" width="144" height="125">
-                            ${unsafeSVG(Leg)}
+                            ${unsafeSVG(Leg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg2Zone2}">
                         <svg x="35" y="57" width="144" height="125">
-                            ${unsafeSVG(CurrentLeg)}
+                            ${unsafeSVG(CurrentLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                  .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
 
@@ -435,16 +457,16 @@ export class SeaTestThreeZones extends ObElement {
                         <svg x="160" y="38" width="20" height="20">
                             <circle cx="4" cy="4" r="4" fill="${
                               this.tickOneZone2 === 0
-                                ? 'var(--instrument-tick-mark-tertiary-color)'
+                                ? Colors.instrumentTickmarkTertiary
                                 : this.tickOneZone2 === 1
-                                  ? 'var(--alert-running-color)'
+                                  ? Colors.alertRunningColor
                                   : this.tickOneZone2 === 2
-                                    ? 'var(--alert-warning-color)'
+                                    ? Colors.alertWarningColor
                                     : this.tickOneZone2 === 3
-                                      ? 'var(--alert-alarm-color)'
+                                      ? Colors.alertAlarmColor
                                       : this.tickOneZone2 === 4
-                                        ? 'var(--instrument-enhanced-primary-color)'
-                                        : '--instrument-enhanced-primary-color'
+                                        ? Colors.instrumentEnhancedPrimary
+                                        : Colors.instrumentEnhancedPrimary
                             }"
                             />
                         </svg>
@@ -453,62 +475,72 @@ export class SeaTestThreeZones extends ObElement {
                         <svg x="160" y="165" width="20" height="20">
                             <circle cx="4" cy="4" r="4" fill="${
                               this.tickTwoZone2 === 0
-                                ? 'var(--instrument-tick-mark-tertiary-color)'
+                                ? Colors.instrumentTickmarkTertiary
                                 : this.tickTwoZone2 === 1
-                                  ? 'var(--alert-running-color)'
+                                  ? Colors.alertRunningColor
                                   : this.tickTwoZone2 === 2
-                                    ? 'var(--alert-warning-color)'
+                                    ? Colors.alertWarningColor
                                     : this.tickTwoZone2 === 3
-                                      ? 'var(--alert-alarm-color)'
+                                      ? Colors.alertAlarmColor
                                       : this.tickTwoZone2 === 4
-                                        ? 'var(--instrument-enhanced-primary-color)'
-                                        : '--instrument-enhanced-primary-color'
+                                        ? Colors.instrumentEnhancedPrimary
+                                        : Colors.instrumentEnhancedPrimary
                             }"
                             />
                         </svg>
                     </g>
 
                     <!--Zone3/////////////////////////////////////////////////////////////////////////////////////////-->
-                    <text class="ob-font-ui-label" x="275" y="0">${this.distanceForZoneThree}  ${this.distanceUnit}</text>
-                    <text class="ob-font-ui-label" x="275" y="15">${this.speedZone3}  ${this.speedUnit}</text>
+                    <text class="ob-font-ui-label" x="275" y="0">
+                      <tspan fill="${Colors.instrumentRegularSecondary}">${this.distanceForZoneThree}</tspan>
+                      <tspan fill="${Colors.instrumentTickMarkLabelSecondary}">${this.distanceUnit}</tspan>
+                    </text>
+                    <text class="ob-font-ui-label" x="275" y="15">
+                      <tspan fill="${Colors.instrumentRegularSecondary}">${this.speedZone3}</tspan>
+                      <tspan fill="${Colors.instrumentTickMarkLabelSecondary}">${this.speedUnit}</tspan>
+                    </text>
                     <g style="visibility:${!this.showLeg1Zone3}">
                         <svg x="215" y="-67" width="144" height="125">
-                            ${unsafeSVG(Leg)}
+                            ${unsafeSVG(Leg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg1Zone3}">
                         <svg x="215" y="-67" width="144" height="125">
-                            ${unsafeSVG(CurrentLeg)}
+                            ${unsafeSVG(CurrentLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                  .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showAfterLeg1Zone3}">
                         <svg x="358" y="-67" width="38" height="125">
-                            ${unsafeSVG(AfterLeg)}
+                            ${unsafeSVG(AfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showAfterLeg1Zone3}">
                         <svg x="358" y="-67" width="38" height="125">
-                            ${unsafeSVG(CurrentAfterLeg)}
+                            ${unsafeSVG(CurrentAfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                       .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showBeforeLeg2Zone3}">
                         <svg x="358" y="57" width="38" height="125">
-                            ${unsafeSVG(BeforeLeg)}
+                            ${unsafeSVG(BeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg2Zone3}">
                         <svg x="358" y="57" width="38" height="125">
-                            ${unsafeSVG(CurrentBeforeLeg)}
+                            ${unsafeSVG(CurrentBeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                        .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showLeg2Zone3}">
                         <svg x="215" y="57" width="144" height="125">
-                            ${unsafeSVG(Leg)}
+                            ${unsafeSVG(Leg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg2Zone3}">
                         <svg x="215" y="57" width="144" height="125">
-                            ${unsafeSVG(CurrentLeg)}
+                            ${unsafeSVG(CurrentLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
+                                                  .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
                         </svg>
                     </g>
 
@@ -516,16 +548,16 @@ export class SeaTestThreeZones extends ObElement {
                         <svg x="340" y="38" width="20" height="20">
                             <circle cx="4" cy="4" r="4" fill="${
                               this.tickOneZone3 === 0
-                                ? 'var(--instrument-tick-mark-tertiary-color)'
+                                ? Colors.instrumentTickmarkTertiary
                                 : this.tickOneZone3 === 1
-                                  ? 'var(--alert-running-color)'
+                                  ? Colors.alertRunningColor
                                   : this.tickOneZone3 === 2
-                                    ? 'var(--alert-warning-color)'
+                                    ? Colors.alertWarningColor
                                     : this.tickOneZone3 === 3
-                                      ? 'var(--alert-alarm-color)'
+                                      ? Colors.alertAlarmColor
                                       : this.tickOneZone3 === 4
-                                        ? 'var(--instrument-enhanced-primary-color)'
-                                        : '--instrument-enhanced-primary-color'
+                                        ? Colors.instrumentEnhancedPrimary
+                                        : Colors.instrumentEnhancedPrimary
                             }"
                             />
                         </svg>
@@ -534,16 +566,16 @@ export class SeaTestThreeZones extends ObElement {
                         <svg x="340" y="165" width="20" height="20">
                             <circle cx="4" cy="4" r="4" fill="${
                               this.tickTwoZone3 === 0
-                                ? 'var(--instrument-tick-mark-tertiary-color)'
+                                ? Colors.instrumentTickmarkTertiary
                                 : this.tickTwoZone3 === 1
-                                  ? 'var(--alert-running-color)'
+                                  ? Colors.alertRunningColor
                                   : this.tickTwoZone3 === 2
-                                    ? 'var(--alert-warning-color)'
+                                    ? Colors.alertWarningColor
                                     : this.tickTwoZone3 === 3
-                                      ? 'var(--alert-alarm-color)'
+                                      ? Colors.alertAlarmColor
                                       : this.tickTwoZone3 === 4
-                                        ? 'var(--instrument-enhanced-primary-color)'
-                                        : '--instrument-enhanced-primary-color'
+                                        ? Colors.instrumentEnhancedPrimary
+                                        : Colors.instrumentEnhancedPrimary
                             }"
                             />
                         </svg>
@@ -553,7 +585,7 @@ export class SeaTestThreeZones extends ObElement {
 
                 <g>
                     <svg x="-182" y="-21.5" width="575" height="261">
-                        ${unsafeSVG(Orbit)}
+                        ${unsafeSVG(Orbit.replaceAll('stroke="var(--instrument-enhanced-primary-color)"', `stroke="${Colors.instrumentEnhancedPrimary}"`))}
                     </svg>
                 </g>
 
@@ -561,14 +593,14 @@ export class SeaTestThreeZones extends ObElement {
                     <svg x="${-this.distance * 0.78 + this.leg1Ship}" y="-27" width="36" height="48">
                     ${
                       this.vesselType === 0
-                        ? unsafeSVG(Cruise) // Cruise
+                        ? unsafeSVG(Cruise.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`)) // Cruise
                         : this.vesselType === 1
-                          ? unsafeSVG(Tanker)
+                          ? unsafeSVG(Tanker.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
                           : this.vesselType === 2
-                            ? unsafeSVG(Offshore)
+                            ? unsafeSVG(Offshore.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
                             : this.vesselType === 3
-                              ? unsafeSVG(Military)
-                              : unsafeSVG(Cruise)
+                              ? unsafeSVG(Military.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
+                              : unsafeSVG(Cruise.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
                     } // Cruise}
                     </svg>
                 </g>
@@ -577,26 +609,27 @@ export class SeaTestThreeZones extends ObElement {
                     <svg x="${this.completedCalibration ? this.acceptCalibration : -this.distance * 0.78 + this.leg2Ship}" y="59.5" width="36" height="48">  
                     ${
                       this.vesselType === 0
-                        ? unsafeSVG(Cruise) // Cruise
+                        ? unsafeSVG(Cruise.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`)) // Cruise
                         : this.vesselType === 1
-                          ? unsafeSVG(Tanker)
+                          ? unsafeSVG(Tanker.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
                           : this.vesselType === 2
-                            ? unsafeSVG(Offshore)
+                            ? unsafeSVG(Offshore.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
                             : this.vesselType === 3
-                              ? unsafeSVG(Military)
-                              : unsafeSVG(Cruise)
+                              ? unsafeSVG(Military.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
+                              : unsafeSVG(Cruise.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
                     } // Cruise}
                     </svg>
                 </g>
 
                 <g>
                     <svg x="-182" y="-67" width="613" height="261">
-                        ${unsafeSVG(Frame)}
+                        ${unsafeSVG(Frame.replace('stroke="var(--instrument-enhanced-primary-color)"', `stroke="${Colors.instrumentEnhancedPrimary}"`))}
                     </svg>
                 </g>
                 
                 </g>
                     <text x="110" y="205"  height="42" text-anchor="middle" style="font-weight: bold;"
+                        fill="${Colors.instrumentRegularSecondary}"
                         class="ob-instrument-enhanced-primary-color-fill ob-font-ui-label">
                         ${'DISTANCES (NM): GPS '} ${this.gpsDistance}, STW ${this.stwDistance} (${this.errorRate}%)
                     </text>
