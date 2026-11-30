@@ -1,8 +1,9 @@
-import {svg} from 'lit-element';
-import {ObElement} from '../obElement';
+import {svg, LitElement} from 'lit-element';
+//import {ObElement} from '../obElement';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import {property} from 'lit/decorators.js';
 import {customElement} from '../../decorator.js';
+import { Colors } from '../interfaces.js';
 
 import VerticalLine from './svgFiles/verticalLine.svg?raw';
 import HorizontalLine from './svgFiles/horizontalLine.svg?raw';
@@ -16,7 +17,7 @@ import CalibratedLine from './svgFiles/calibratedLine.svg?raw';
  * @beta
  */
 @customElement('ob-speed-status-graph')
-export class SpeedStatusGraph extends ObElement {
+export class SpeedStatusGraph extends LitElement {
   @property({type: String}) xLabel = 'x';
   @property({type: String}) yLabel = 'y';
   @property({type: Number}) maxSpeed = 25;
@@ -53,68 +54,68 @@ export class SpeedStatusGraph extends ObElement {
       <svg viewBox="-256 -236 534 490" class="ob-element-active-color-fill" style="width: 100%">
           <g>
             <svg x="-226" y="-206" width="1" height="425">
-              ${unsafeSVG(VerticalLine)}
+              ${unsafeSVG(VerticalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
             </svg>
           </g>
 
           <!--TODO-->
           <g>
             <svg x="-226" y="219" width="425" height="1">
-              ${unsafeSVG(HorizontalLine)}
+              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
             </svg>
           </g>
 
-            <text x="-256" y="-202" class="ob-font-ui-body">${this.zoneFive}</text>
-            <text x="194" y="249" class="ob-font-ui-body">${this.zoneFive}</text>
-            <text x="212" y="-160" class="ob-font-ui-body">${'Zone 5'}</text>
+            <text x="-256" y="-202" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneFive}</text>
+            <text x="194" y="249" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneFive}</text>
+            <text x="212" y="-160" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${'Zone 5'}</text>
 
           <g>
             <svg x="-226" y="134" width="425" height="1">
-              ${unsafeSVG(HorizontalLine)}
+              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
             </svg>
           </g>
 
-          <text x="-256" y="-116" class="ob-font-ui-body">${this.zoneFour}</text>
-          <text x="108" y="249" class="ob-font-ui-body">${this.zoneFour}</text>
-          <text x="212" y="-75" class="ob-font-ui-body">${'Zone 4'}</text>
+          <text x="-256" y="-116" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneFour}</text>
+          <text x="108" y="249" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneFour}</text>
+          <text x="212" y="-75" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${'Zone 4'}</text>
 
           <g>
             <svg x="-226" y="49" width="425" height="1">
-              ${unsafeSVG(HorizontalLine)}
+              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
             </svg>
           </g>
 
-          <text x="-256" y="-31" class="ob-font-ui-body">${this.zoneThree}</text>
-          <text x="22" y="249" class="ob-font-ui-body">${this.zoneThree}</text>
-          <text x="212" y="12" class="ob-font-ui-body">${'Zone 3'}</text>
+          <text x="-256" y="-31" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneThree}</text>
+          <text x="22" y="249" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneThree}</text>
+          <text x="212" y="12" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${'Zone 3'}</text>
 
           <g>
             <svg x="-226" y="-36" width="425" height="1">
-              ${unsafeSVG(HorizontalLine)}
+              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
             </svg>
           </g>
 
-          <text x="-256" y="54" class="ob-font-ui-body">${this.zoneTwo}</text>
-          <text x="-63" y="249" class="ob-font-ui-body">${this.zoneTwo}</text>
-          <text x="212" y="95" class="ob-font-ui-body">${'Zone 2'}</text>
+          <text x="-256" y="54" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneTwo}</text>
+          <text x="-63" y="249" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneTwo}</text>
+          <text x="212" y="95" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${'Zone 2'}</text>
 
           <g>
             <svg x="-226" y="-121" width="425" height="1">
-              ${unsafeSVG(HorizontalLine)}
+              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
             </svg>
           </g>
 
-          <text x="-256" y="139" class="ob-font-ui-body">${this.zoneOne}</text>
-          <text x="-144" y="249" class="ob-font-ui-body">${this.zoneOne}</text>
-          <text x="212" y="185" class="ob-font-ui-body">${'Zone 1'}</text>
+          <text x="-256" y="139" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneOne}</text>
+          <text x="-144" y="249" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneOne}</text>
+          <text x="212" y="185" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${'Zone 1'}</text>
 
           <g>
             <svg x="-226" y="-206" width="425" height="1">
-              ${unsafeSVG(HorizontalLine)}
+              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
             </svg>
           </g>
 
-          <text x="-256" y="249" class="ob-font-ui-body">${this.zoneZero}</text>
+          <text x="-256" y="249" fill="${Colors.instrumentTickMarkLabelSecondary}" class="ob-font-ui-body">${this.zoneZero}</text>
           <!--
           <text x="-256" y="224" class="ob-font-ui-body">${this.zoneZero}</text>
           -->
@@ -122,30 +123,30 @@ export class SpeedStatusGraph extends ObElement {
           <!--Line-->
           <g visibility="${this.gpsSpeed === -1 ? 'hidden' : ''}">
             <svg x="-226" y=${219 - (this.gpsSpeed * 425) / this.maxSpeed} width="425" height="1">
-              ${unsafeSVG(GpsLine)}
+              ${unsafeSVG(GpsLine.replace('stroke="#0080FF"', `stroke="${Colors.colorPrimitiveRunning}"`))}
             </svg>
           </g>
           <!--TODO maybe remove opacity-->
-          <rect visibility="${this.gpsSpeed === -1 ? 'hidden' : ''}" x="202" y="${207 - (this.gpsSpeed * 425) / this.maxSpeed}" width="100" height="20" class="ob-container-background-color-fill" opacity="0.9" />
-          <text visibility="${this.gpsSpeed === -1 ? 'hidden' : ''}" x="202" y="${222 - (this.gpsSpeed * 425) / this.maxSpeed}" class="ob-instrument-starboard-color-fill ob-font-ui-body">GPS ${this.gpsSpeed}kn</text>
+          <rect visibility="${this.gpsSpeed === -1 ? 'hidden' : ''}" x="202" y="${207 - (this.gpsSpeed * 425) / this.maxSpeed}" width="100" height="20" fill="${Colors.colorPrimitiveSurface}" class="ob-container-background-color-fill" opacity="0.9" />
+          <text visibility="${this.gpsSpeed === -1 ? 'hidden' : ''}" x="202" y="${222 - (this.gpsSpeed * 425) / this.maxSpeed}" fill="${Colors.colorPrimitiveRunning}" class="ob-instrument-starboard-color-fill ob-font-ui-body">GPS ${this.gpsSpeed}kn</text>
 
           <!--Measured and calibrated lines-->
           <g visibility="${this.measuredSpeed === -1 ? 'hidden' : ''}" transform="rotate(${180})">
             <svg x=${225 - (this.measuredSpeed * 425) / this.maxSpeed} y="-220" width="1" height=${((this.calibratedSpeed > 0 ? this.calibratedSpeed : -this.calibratedSpeed) * 425) / this.maxSpeed + 1}>
-              ${unsafeSVG(MeasuredLine)}
+              ${unsafeSVG(MeasuredLine.replace('stroke="var(--instrument-enhanced-primary-color)"', `stroke="${Colors.instrumentEnhancedPrimary}"`))}
             </svg>
           </g>
 
           <g visibility="${this.calibratedSpeed === -1 ? 'hidden' : ''}">
             <svg x="-226" y=${219 - (this.calibratedSpeed * 425) / this.maxSpeed} width=${((this.measuredSpeed > 0 ? this.measuredSpeed : -this.measuredSpeed) * 425) / this.maxSpeed} height="1">
-              ${unsafeSVG(CalibratedLine)}
+              ${unsafeSVG(CalibratedLine.replace('stroke="var(--instrument-enhanced-primary-color)"', `stroke="${Colors.instrumentEnhancedPrimary}"`))}
             </svg>
           </g>
 
           <g>
             <svg x="-256" y="-276" width="512" height="512">
               <polyline 
-                fill="none" stroke="var(--instrument-enhanced-primary-color)" stroke-width="1"
+                fill="none" stroke="${Colors.instrumentEnhancedPrimary}" stroke-width="1"
                 points="${this.polyline}">
               </polyline>
             </svg>
@@ -156,8 +157,8 @@ export class SpeedStatusGraph extends ObElement {
             ${this.svgFunctionOne}
           </g>
 
-          <text x="105" y="235" class="ob-font-ui-body">${this.xLabel}</text>
-          <text x="-226" y="-216" class="ob-font-ui-body">${this.yLabel}</text>
+          <text x="105" y="235" fill="${Colors.instrumentEnhancedPrimary}" class="ob-font-ui-body">${this.xLabel}</text>
+          <text x="-226" y="-216" fill="${Colors.instrumentEnhancedPrimary}" class="ob-font-ui-body">${this.yLabel}</text>
       </svg>`;
   }
 
