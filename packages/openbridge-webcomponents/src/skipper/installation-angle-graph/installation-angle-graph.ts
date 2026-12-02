@@ -1,13 +1,13 @@
-import { customElement } from '../../decorator.js';
-import { property } from 'lit/decorators.js';
-import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+import {customElement} from '../../decorator.js';
+import {property} from 'lit/decorators.js';
+//import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 // import { svg } from 'lit-element'
-import { svg, LitElement } from 'lit';
+import {svg, LitElement} from 'lit';
 //import { ObElement } from '../obElement.js';
-import { Colors } from '../interfaces.js';
-import VerticalLine from './svgFiles/verticalLine.svg?raw';
-import HorizontalLine from './svgFiles/horizontalLine.svg?raw';
-import GpsLine from './svgFiles/gpsLine.svg?raw';
+import {Colors} from '../interfaces.js';
+import {VerticalLine} from './svgFiles/verticalLine';
+import {HorizontalLine} from './svgFiles/horizontalLine';
+import {GpsLine} from './svgFiles/gpsLine';
 
 /**
  * Installation Angle Graph component.
@@ -43,7 +43,6 @@ export class InstallationAngleGraph extends LitElement {
   showGps = false;
 
   protected override render(): unknown {
-    
     if (isNaN(this.maxSpeed)) {
       this.maxSpeed = 25;
     }
@@ -162,14 +161,14 @@ export class InstallationAngleGraph extends LitElement {
       <svg viewBox="-256 -156 496 316" class="ob-element-active-color-fill" style="width: 100%;">
           <g>
             <svg x="-36" y="-128" width="1" height="255">
-              ${unsafeSVG(VerticalLine.replace('stroke="var(--border-outline-color)"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${VerticalLine()}
             </svg>
           </g>
 
           <text fill="${Colors.elementNeutralColor}" class="ob-font-ui-label" x="-39" y="144">${0}°</text>
 
           <svg x="-236" y="-128" width="400" height="20" viewBox="0 0 400 20">
-              ${unsafeSVG(HorizontalLine.replace('stroke="var(--border-outline-color)"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
           </svg>
 
           <text fill="${Colors.instrumentTickMarkLabelPrimary}" class="ob-font-ui-label" x="176" y="-125">${this.zoneFive}kn</text>
@@ -177,7 +176,7 @@ export class InstallationAngleGraph extends LitElement {
 
           <g>
             <svg x="-236" y="-77" width="400" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="var(--border-outline-color)"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -186,7 +185,7 @@ export class InstallationAngleGraph extends LitElement {
 
           <g>
             <svg x="-236" y="-26" width="400" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="var(--border-outline-color)"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -195,7 +194,7 @@ export class InstallationAngleGraph extends LitElement {
 
           <g>
             <svg x="-236" y="25" width="400" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="var(--border-outline-color)"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -204,7 +203,7 @@ export class InstallationAngleGraph extends LitElement {
 
           <g>
             <svg x="-236" y="76" width="400" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="var(--border-outline-color)"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -213,7 +212,7 @@ export class InstallationAngleGraph extends LitElement {
 
           <g>
             <svg x="-236" y="127" width="400" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="var(--border-outline-color)"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -235,7 +234,7 @@ export class InstallationAngleGraph extends LitElement {
           <!--Line-->
           <g visibility="${!this.showGps ? 'hidden' : ''}">
             <svg x="-236" y=${127 - (this.gpsSpeed * 255) / this.maxSpeed} width="400" height="2">
-            ${unsafeSVG(GpsLine.replace('stroke="#0080FF"', `stroke="${Colors.baseIndigo500}"`))}
+            ${GpsLine()}
             </svg>
           </g>
           <!--TODO maybe remove opacity-->
@@ -283,4 +282,3 @@ function createLine(x: number, y: number, stroke: string, strokeWidth: number) {
 
   return line;
 }
-

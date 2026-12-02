@@ -1,27 +1,27 @@
 import {svg, LitElement} from 'lit-element';
 //import {ObElement} from '../obElement';
-import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+//import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import {property} from 'lit/decorators.js';
 import {customElement} from '../../decorator.js';
-import { Colors } from '../interfaces.js';
+import {Colors} from '../interfaces.js';
 /////////////////////////////////////////////////////////////////////
-import Orbit from './svgFiles/twoZones/orbit.svg?raw';
-import Frame from './svgFiles/twoZones/frame.svg?raw';
+import {Orbit} from './svgFiles/twoZones/orbit';
+import {Frame} from './svgFiles/twoZones/frame';
 
 //import BoatRight from './svgFiles/twoZones/boatRight.svg';
 //import BoatLeft from './svgFiles/twoZones/boatLeft.svg';
 
-import Cruise from './svgFiles/Cruise.svg?raw';
-import Tanker from './svgFiles/Tanker.svg?raw';
-import Offshore from './svgFiles/Offshore.svg?raw';
-import Military from './svgFiles/Military.svg?raw';
+import {Cruise} from './svgFiles/Cruise';
+import {Tanker} from './svgFiles/Tanker';
+import {Offshore} from './svgFiles/Offshore';
+import {Military} from './svgFiles/Military';
 
-import BeforeLeg from './svgFiles/twoZones/beforeLeg.svg?raw';
-import Leg from './svgFiles/twoZones/leg.svg?raw';
-import AfterLeg from './svgFiles/twoZones/afterLeg.svg?raw';
-import CurrentBeforeLeg from './svgFiles/twoZones/currentBeforeLeg.svg?raw';
-import CurrentLeg from './svgFiles/twoZones/currentLeg.svg?raw';
-import CurrentAfterLeg from './svgFiles/twoZones/currentAfterLeg.svg?raw';
+import {BeforeLeg} from './svgFiles/twoZones/beforeLeg';
+import {Leg} from './svgFiles/twoZones/leg';
+import {AfterLeg} from './svgFiles/twoZones/afterLeg';
+import {CurrentBeforeLeg} from './svgFiles/twoZones/currentBeforeLeg';
+import {CurrentLeg} from './svgFiles/twoZones/currentLeg';
+import {CurrentAfterLeg} from './svgFiles/twoZones/currentAfterLeg';
 /////////////////////////////////////////////////////////////////////
 
 /**
@@ -237,68 +237,62 @@ export class SeaTestTwoZones extends LitElement {
                     </text>
                     <g style="visibility:${!this.showBeforeLeg1Zone1}">
                         <svg x="-182" y="-66" width="50" height="121">
-                            ${unsafeSVG(BeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
+                            ${BeforeLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg1Zone1}">
                         <svg x="-182" y="-66" width="50" height="121">
-                            ${unsafeSVG(CurrentBeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
-                                                        .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
+                            ${CurrentBeforeLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showLeg1Zone1}">
                         <svg x="-133" y="-66" width="183" height="121">
-                            ${unsafeSVG(Leg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
+                            ${Leg()}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg1Zone1}">
                         <svg x="-133" y="-66" width="183" height="121">
-                            ${unsafeSVG(CurrentLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
-                                                  .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
+                            ${CurrentLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showAfterLeg1Zone1}">
                         <svg x="50" y="-66" width="51" height="121">
-                            ${unsafeSVG(AfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
+                            ${AfterLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${this.showAfterLeg1Zone1}">
                         <svg x="50" y="-66" width="51" height="121">
-                            ${unsafeSVG(CurrentAfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
-                                                       .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
+                            ${CurrentAfterLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showBeforeLeg2Zone1}">
                         <svg x="50" y="43" width="50" height="121">
-                            ${unsafeSVG(BeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
+                            ${BeforeLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg2Zone1}">
                         <svg x="50" y="43" width="50" height="121">
-                            ${unsafeSVG(CurrentBeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
-                                                        .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
+                            ${CurrentBeforeLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showLeg2Zone1}">
                         <svg x="-133" y="43" width="183" height="121">
-                            ${unsafeSVG(Leg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
+                            ${Leg()}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg2Zone1}">
                         <svg x="-133" y="43" width="183" height="121">
-                            ${unsafeSVG(CurrentLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
-                                                  .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
+                            ${CurrentLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showAfterLeg2Zone1}">
                         <svg x="-182" y="43" width="50" height="121">
-                            ${unsafeSVG(AfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
+                            ${AfterLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${this.showAfterLeg2Zone1}">
                         <svg x="-182" y="43" width="50" height="121">
-                            ${unsafeSVG(CurrentAfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
-                                                       .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
+                            ${CurrentAfterLeg()}
                         </svg>
                     </g>
                     <g>
@@ -349,46 +343,42 @@ export class SeaTestTwoZones extends LitElement {
                     </text>
                     <g style="visibility:${!this.showLeg1Zone2}">
                         <svg x="99" y="-66" width="183" height="92">
-                            ${unsafeSVG(Leg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
+                            ${Leg()}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg1Zone2}">
                         <svg x="99" y="-66" width="183" height="121">
-                            ${unsafeSVG(CurrentLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
-                                                  .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
+                            ${CurrentLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showAfterLeg1Zone2}">
                         <svg x="281" y="-66" width="50" height="121">
-                            ${unsafeSVG(AfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
+                            ${AfterLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${this.showAfterLeg1Zone2}">
                         <svg x="281" y="-66" width="50" height="121">
-                            ${unsafeSVG(CurrentAfterLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
-                                                       .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
+                            ${CurrentAfterLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showBeforeLeg2Zone2}">
                         <svg x="281" y="43" width="50" height="121">
-                            ${unsafeSVG(BeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
+                            ${BeforeLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${this.showBeforeLeg2Zone2}">
                         <svg x="281" y="43" width="50" height="121">
-                            ${unsafeSVG(CurrentBeforeLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
-                                                        .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
+                            ${CurrentBeforeLeg()}
                         </svg>
                     </g>
                     <g style="visibility:${!this.showLeg2Zone2}">
                         <svg x="99" y="43" width="183" height="121">
-                            ${unsafeSVG(Leg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`))}
+                            ${Leg()}
                         </svg>
                     </g>
                     <g style="visibility:${this.showLeg2Zone2}">
                         <svg x="99" y="43" width="183" height="121">
-                            ${unsafeSVG(CurrentLeg.replace('stroke="#999999"', `stroke="${Colors.containerBackdrop}"`)
-                                                  .replace('fill="#B3D7FA"', `fill="${Colors.baseBlue050}"`))}
+                            ${CurrentLeg()}
                         </svg>
                     </g>
 
@@ -433,13 +423,13 @@ export class SeaTestTwoZones extends LitElement {
 
                 <g>
                     <svg x="-182" y="-21.5" width="512" height="261">
-                        ${unsafeSVG(Orbit.replaceAll('stroke="var(--instrument-enhanced-primary-color)"', `stroke="${Colors.instrumentEnhancedPrimary}"`))}
+                        ${Orbit()}
                     </svg>
                 </g>
 
                 <g>
                     <svg x="-182" y="-67" width="513" height="261">
-                        ${unsafeSVG(Frame.replace('stroke="var(--instrument-enhanced-primary-color)"', `stroke="${Colors.instrumentEnhancedPrimary}"`))}
+                        ${Frame()}
                     </svg>
                 </g>
 
@@ -447,14 +437,14 @@ export class SeaTestTwoZones extends LitElement {
                     <svg x="${-this.distance * 0.73 + this.leg1Ship}" y="-24" width="48" height="48">
                         ${
                           this.vesselType === 0
-                            ? unsafeSVG(Cruise.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`)) // Cruise
+                            ? Cruise() // Cruise
                             : this.vesselType === 1
-                              ? unsafeSVG(Tanker.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
+                              ? Tanker()
                               : this.vesselType === 2
-                                ? unsafeSVG(Offshore.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
+                                ? Offshore()
                                 : this.vesselType === 3
-                                  ? unsafeSVG(Military.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
-                                  : unsafeSVG(Cruise.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
+                                  ? Military()
+                                  : Cruise()
                         } // Cruise}
                     </svg>
                 </g>
@@ -463,14 +453,14 @@ export class SeaTestTwoZones extends LitElement {
                     <svg x="${this.completedCalibration ? this.acceptCalibration : -this.distance * 0.73 + this.leg2Ship}" y="28" width="48" height="48">
                         ${
                           this.vesselType === 0
-                            ? unsafeSVG(Cruise.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`)) // Cruise
+                            ? Cruise() // Cruise
                             : this.vesselType === 1
-                              ? unsafeSVG(Tanker.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
+                              ? Tanker()
                               : this.vesselType === 2
-                                ? unsafeSVG(Offshore.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
+                                ? Offshore()
                                 : this.vesselType === 3
-                                  ? unsafeSVG(Military.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
-                                  : unsafeSVG(Cruise.replace('fill="#1A1A1A"', `fill="${Colors.instrumentTickMarkSecondary}"`))
+                                  ? Military()
+                                  : Cruise()
                         } // Cruise}
                     </svg>
                 </g>

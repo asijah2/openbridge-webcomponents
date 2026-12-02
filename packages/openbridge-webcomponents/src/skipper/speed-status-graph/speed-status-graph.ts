@@ -1,15 +1,15 @@
 import {svg, LitElement} from 'lit-element';
 //import {ObElement} from '../obElement';
-import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+//import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import {property} from 'lit/decorators.js';
 import {customElement} from '../../decorator.js';
-import { Colors } from '../interfaces.js';
+import {Colors} from '../interfaces.js';
 
-import VerticalLine from './svgFiles/verticalLine.svg?raw';
-import HorizontalLine from './svgFiles/horizontalLine.svg?raw';
-import GpsLine from './svgFiles/gpsLine.svg?raw';
-import MeasuredLine from './svgFiles/measuredLine.svg?raw';
-import CalibratedLine from './svgFiles/calibratedLine.svg?raw';
+import {VerticalLine} from './svgFiles/verticalLine';
+import {HorizontalLine} from './svgFiles/horizontalLine';
+import {GpsLine} from './svgFiles/gpsLine';
+import {MeasuredLine} from './svgFiles/measuredLine';
+import {CalibratedLine} from './svgFiles/calibratedLine';
 
 /**
  * Temperature Graph component.
@@ -54,14 +54,14 @@ export class SpeedStatusGraph extends LitElement {
       <svg viewBox="-256 -236 534 490" class="ob-element-active-color-fill" style="width: 100%">
           <g>
             <svg x="-226" y="-206" width="1" height="425">
-              ${unsafeSVG(VerticalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${VerticalLine()}
             </svg>
           </g>
 
           <!--TODO-->
           <g>
             <svg x="-226" y="219" width="425" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -71,7 +71,7 @@ export class SpeedStatusGraph extends LitElement {
 
           <g>
             <svg x="-226" y="134" width="425" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -81,7 +81,7 @@ export class SpeedStatusGraph extends LitElement {
 
           <g>
             <svg x="-226" y="49" width="425" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -91,7 +91,7 @@ export class SpeedStatusGraph extends LitElement {
 
           <g>
             <svg x="-226" y="-36" width="425" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -101,7 +101,7 @@ export class SpeedStatusGraph extends LitElement {
 
           <g>
             <svg x="-226" y="-121" width="425" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -111,7 +111,7 @@ export class SpeedStatusGraph extends LitElement {
 
           <g>
             <svg x="-226" y="-206" width="425" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -123,7 +123,7 @@ export class SpeedStatusGraph extends LitElement {
           <!--Line-->
           <g visibility="${this.gpsSpeed === -1 ? 'hidden' : ''}">
             <svg x="-226" y=${219 - (this.gpsSpeed * 425) / this.maxSpeed} width="425" height="1">
-              ${unsafeSVG(GpsLine.replace('stroke="#0080FF"', `stroke="${Colors.colorPrimitiveRunning}"`))}
+              ${GpsLine()}
             </svg>
           </g>
           <!--TODO maybe remove opacity-->
@@ -133,13 +133,13 @@ export class SpeedStatusGraph extends LitElement {
           <!--Measured and calibrated lines-->
           <g visibility="${this.measuredSpeed === -1 ? 'hidden' : ''}" transform="rotate(${180})">
             <svg x=${225 - (this.measuredSpeed * 425) / this.maxSpeed} y="-220" width="1" height=${((this.calibratedSpeed > 0 ? this.calibratedSpeed : -this.calibratedSpeed) * 425) / this.maxSpeed + 1}>
-              ${unsafeSVG(MeasuredLine.replace('stroke="var(--instrument-enhanced-primary-color)"', `stroke="${Colors.instrumentEnhancedPrimary}"`))}
+              ${MeasuredLine()}
             </svg>
           </g>
 
           <g visibility="${this.calibratedSpeed === -1 ? 'hidden' : ''}">
             <svg x="-226" y=${219 - (this.calibratedSpeed * 425) / this.maxSpeed} width=${((this.measuredSpeed > 0 ? this.measuredSpeed : -this.measuredSpeed) * 425) / this.maxSpeed} height="1">
-              ${unsafeSVG(CalibratedLine.replace('stroke="var(--instrument-enhanced-primary-color)"', `stroke="${Colors.instrumentEnhancedPrimary}"`))}
+              ${CalibratedLine()}
             </svg>
           </g>
 
@@ -262,7 +262,7 @@ export class SpeedStatusGraph extends LitElement {
       circle.setAttribute('r', 4 + '');
       //circle.setAttribute("stroke", "green");
       //circle.setAttribute("strokeWidth", 1 + '');
-      circle.setAttribute('fill', 'var(--instrument-enhanced-primary-color)');
+      circle.setAttribute('fill', `${Colors.instrumentEnhancedPrimary}`);
 
       //<circle cx=${30.5 + this.listPoints[0][0] * 425 / this.maxSpeed} cy=${495 - this.listPoints[0][1] * 425 / this.maxSpeed} r="7" stroke="var(--instrument-enhanced-primary-color)" stroke-width="1" fill="transparent" visibility="${selectedPointOne}"/>
       const circleStroke = document.createElementNS(
@@ -274,7 +274,7 @@ export class SpeedStatusGraph extends LitElement {
       circleStroke.setAttribute('r', 7 + '');
       circleStroke.setAttribute(
         'stroke',
-        'var(--instrument-enhanced-primary-color)'
+        `${Colors.instrumentEnhancedPrimary}`
       );
       circleStroke.setAttribute('strokeWidth', 1 + '');
       circleStroke.setAttribute('fill', 'transparent');

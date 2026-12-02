@@ -2,10 +2,10 @@ import {svg, LitElement} from 'lit-element';
 //import {ObElement} from '../obElement';
 import {property} from 'lit/decorators.js';
 import {customElement} from '../../decorator.js';
-import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
-import VerticalLine from './svgFiles/verticalLine.svg?raw';
-import HorizontalLine from './svgFiles/horizontalLine.svg?raw';
-import { Colors } from '../interfaces';
+//import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
+import {VerticalLine} from './svgFiles/verticalLine';
+import {HorizontalLine} from './svgFiles/horizontalLine';
+import {Colors} from '../interfaces';
 
 /**
  * Temperature Graph component.
@@ -104,7 +104,6 @@ export class TemperatureGraph extends LitElement {
     svgFunctionOne.setAttribute('height', '532');
     svgFunctionOne.setAttribute('class', 'ob-element-active-color-fill');
 
-
     // y labels and line
     let startZoneLabel = min;
     let zoneLabel = 0;
@@ -181,13 +180,13 @@ export class TemperatureGraph extends LitElement {
       <svg viewBox="-260 -236 ${this.width} 500" class="ob-element-active-color-fill" style="width: 100%">
           <g>
             <svg x="-226" y="-206" width="1" height="425">
-              ${unsafeSVG(VerticalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${VerticalLine()}
             </svg>
           </g>
           
           <g>
             <svg x="578.5" y="210" width="1" height="10">
-              ${unsafeSVG(VerticalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${VerticalLine()}
             </svg>
           </g>
 
@@ -196,7 +195,7 @@ export class TemperatureGraph extends LitElement {
           <!--TODO-->
           <g>
             <svg x="-226" y="219" width="${this.width - 49.5}" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -205,7 +204,7 @@ export class TemperatureGraph extends LitElement {
 
           <g>
             <svg x="-226" y="-206" width="${this.width - 49.5}" height="1">
-              ${unsafeSVG(HorizontalLine.replace('stroke="#999999"', `stroke="${Colors.instrumentFrameTertiary}"`))}
+              ${HorizontalLine()}
             </svg>
           </g>
 
@@ -256,7 +255,7 @@ function createLabel(
   label.setAttribute('y', y + '');
   label.setAttribute('class', className);
   label.innerHTML = innerHtml;
-  label.setAttribute('fill', Colors.instrumentTickMarkLabelSecondary)
+  label.setAttribute('fill', Colors.instrumentTickMarkLabelSecondary);
 
   return label;
 }
