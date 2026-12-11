@@ -123,7 +123,7 @@ export class SeaTestOneZone extends LitElement {
     }
 
     return svg`
-            <svg viewBox="-206 -84 480 221" class="ob-element-active-color-fill" transform="scale(1, 0.8)">
+            <svg viewBox="-206 -84 480 221" transform="scale(1, 0.8)">
                 <g>
                     <text class="ob-font-ui-label" y="0">
                         <tspan fill="${Colors.instrumentRegularSecondary}">${this.zoneDistance}</tspan>
